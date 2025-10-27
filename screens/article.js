@@ -1,4 +1,5 @@
-import { ScrollView, Image, View, Text, StyleSheet, Alert } from "react-native";
+import { Alert } from "react-native";
+import { ScrollView, Image, Box, Text } from "native-base";
 import Separator from "../components/separator";
 import Button from "../components/button";
 
@@ -21,21 +22,26 @@ function Article(props) {
                         ? articleData.image
                         : "https://b3338070.smushcdn.com/3338070/wp-content/uploads/2024/03/logo-telkom-university-surabaya-color-300x133.png?lossy=2&strip=1&webp=1",
                 }}
-                style={styles.logo}
+                height={100}
+                resizeMode="contain"
+                my={15}
+                alt="Logo"
             />
-            <View style={styles.titleView}>
-                <Text style={styles.title}>
+            <Box px={15} py={20} backgroundColor="#eeeeee">
+                <Text fontSize={24} fontWeight="bold">
                     {hasArticleData 
                         ? articleData.title
                         : "Solusi Inovatif Penurunan Angka Stunting, Mahasiswa Telkom University Sabet Penghargaan di Innovillage 2023"
                     }
                 </Text>
-            </View>
-            <View style={styles.content}>
+            </Box>
+            <Box p={15}>
                 {hasArticleData && (
                     <Image
                         source={{ uri: articleData.image }}
-                        style={styles.mainImage}
+                        height={220}
+                        resizeMode="contain"
+                        alt={articleData.title}
                     />
                 )}
                 {!hasArticleData && (
@@ -44,12 +50,14 @@ function Article(props) {
                             uri:
                                 "https://b3338070.smushcdn.com/3338070/wp-content/uploads/2024/03/Innovillage-2023-1200x600.jpeg?lossy=2&strip=1&webp=1",
                         }}
-                        style={styles.mainImage}
+                        height={220}
+                        resizeMode="contain"
+                        alt="Main Image"
                     />
                 )}
                 <Separator height={10} />
                 <Text>
-                    <Text style={{ fontWeight: "bold" }}>Surabaya, Maret 2024</Text> -
+                    <Text fontWeight="bold">Surabaya, Maret 2024</Text> -
                     Gelombang kebanggaan kembali datang bagi Telkom University Surabaya,
                     tim mahasiswa Telkom University Surabaya yang menamakan diri mereka
                     Connect Care Pediatrics berhasil meraih prestasi gemilang dalam
@@ -107,9 +115,9 @@ function Article(props) {
                     Instagram connectcare.pediatrics
                 </Text>
                 <Separator height={10} />
-                <Text style={{ fontWeight: "bold" }}>Surabaya, Maret 2024</Text>
+                <Text fontWeight="bold">Surabaya, Maret 2024</Text>
                 <Separator height={10} />
-                <View style={{ backgroundColor: "gray", height: 1 }} />
+                <Box backgroundColor="gray" height={1} />
                 <Separator height={20} />
                 <Button text="Share" onPress={buttonHandler} />
                 <Separator height={10} />
@@ -118,34 +126,9 @@ function Article(props) {
                     <Button text="Close" onPress={props.onClose} />
                 )}
                 <Separator height={70} />
-            </View>
+            </Box>
         </ScrollView>
     );
 }
-
-// Styles
-const styles = StyleSheet.create({
-    logo: {
-        height: 100,
-        resizeMode: "contain",
-        marginVertical: 15,
-    },
-    titleView: {
-        paddingHorizontal: 15,
-        paddingVertical: 20,
-        backgroundColor: "#eeeeee",
-    },
-    title: {
-        fontSize: 24,
-        fontWeight: "bold",
-    },
-    mainImage: {
-        height: 220,
-        resizeMode: "contain",
-    },
-    content: {
-        padding: 15,
-    },
-});
 
 export default Article;

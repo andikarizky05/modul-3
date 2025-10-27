@@ -1,26 +1,27 @@
-import { TouchableOpacity, Text, StyleSheet } from "react-native";
+import { Button as NBButton, Text } from "native-base";
+
 // Functional Component with props
 function Button(props) {
     return (
-        <TouchableOpacity style={styles.container} onPress={props.onPress}>
-            <Text style={styles.text}>{props.text}</Text>
-        </TouchableOpacity>
+        <NBButton
+            backgroundColor="#dddddd"
+            p={15}
+            borderRadius={30}
+            onPress={props.onPress}
+            _pressed={{
+                backgroundColor: "#cccccc"
+            }}
+        >
+            <Text
+                fontSize={16}
+                textTransform="uppercase"
+                fontWeight="bold"
+                color="black"
+            >
+                {props.text}
+            </Text>
+        </NBButton>
     );
 }
-
-// Styles
-const styles = StyleSheet.create({
-    container: {
-        backgroundColor: "#dddddd",
-        padding: 15,
-        alignItems: "center",
-        borderRadius: 30,
-    },
-    text: {
-        fontSize: 16,
-        textTransform: "uppercase",
-        fontWeight: "bold",
-    },
-});
 
 export default Button;

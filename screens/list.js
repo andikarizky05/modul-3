@@ -1,11 +1,5 @@
-import {
-    FlatList,
-    Image,
-    Text,
-    TouchableOpacity,
-    View,
-    StyleSheet,
-} from "react-native";
+import { FlatList } from "react-native";
+import { Box, Image, Text, Pressable } from "native-base";
 
 // Dummy Data (Array of Objects)
 const datas = [
@@ -77,15 +71,31 @@ const List = (props) => {
     // Arrow Function with destructured argument
     const renderItem = ({ item }) => {
         return (
-            <TouchableOpacity 
-                style={styles.view} 
+            <Pressable 
+                p={15}
+                borderBottomColor="#dddddd"
+                borderBottomWidth={1}
                 onPress={() => props.onArticlePress ? props.onArticlePress(item) : alert("Pressed")}
+                _pressed={{
+                    backgroundColor: "#f5f5f5"
+                }}
             >
-                <View>
-                    <Image source={{ uri: item.image }} style={styles.image} />
-                    <Text style={styles.text}>{item.title}</Text>
-                </View>
-            </TouchableOpacity>
+                <Box>
+                    <Image 
+                        source={{ uri: item.image }} 
+                        height={200}
+                        width="100%"
+                        resizeMode="cover"
+                        alt={item.title}
+                    />
+                    <Text 
+                        fontSize={18}
+                        pt={10}
+                    >
+                        {item.title}
+                    </Text>
+                </Box>
+            </Pressable>
         );
     };
 
@@ -97,23 +107,5 @@ const List = (props) => {
         />
     );
 };
-
-// Styles
-const styles = StyleSheet.create({
-    view: {
-        padding: 15,
-        borderBottomColor: "#dddddd",
-        borderBottomWidth: 1,
-    },
-    image: {
-        height: 200,
-        width: "100%", // Use 100% width to make sure the image stretches properly
-        resizeMode: "cover", // Adjust image aspect ratio
-    },
-    text: {
-        fontSize: 18,
-        paddingTop: 10,
-    },
-});
 
 export default List;

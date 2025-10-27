@@ -1,7 +1,8 @@
-import { View } from "react-native";
+import { Box } from "native-base";
+
 // Functional Component with props
 function Separator(props) {
-    return <View style={{ height: props.height }}></View>;
+    return <Box height={props.height}></Box>;
 }
 
 export default Separator;
